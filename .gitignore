@@ -1,0 +1,5 @@
+.env
+.env.examaple
+ontology-exp/data/raw/
+__pycache__/
+.cache/

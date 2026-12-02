@@ -1,0 +1,4 @@
+Extract the entities and relations from the customer review below as knowledge-graph triples.
+
+Answer with JSON only, in this shape:
+{"triples": [{"subject": "...", "subject_type": "...", "relation": "...", "object": "...", "object_type": "..."}]}

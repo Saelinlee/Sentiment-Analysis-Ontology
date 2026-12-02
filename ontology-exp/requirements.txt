@@ -1,0 +1,8 @@
+huggingface_hub
+pandas
+pyyaml
+pydantic>=2
+anthropic>=2
+neo4j>=5.23
+scikit-learn
+python-dotenv
