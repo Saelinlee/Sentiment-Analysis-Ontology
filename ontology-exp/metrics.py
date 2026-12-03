@@ -5,8 +5,8 @@
 입력 (없는 것은 건너뛰고 표에 '—'로 남김)
   runs/{A,B}_repro_100_r{1,2,3}.validated.jsonl   재현성 실행
   runs/B_*.validated.jsonl                         UNMAPPED 후보 수집용 (rest_400 포함)
-  data/labeling/gold_labels_A.csv                  gold 50건 (라벨러 1)
-  data/labeling/gold_labels_B_iaa10.csv            같은 10건 (라벨러 2) → 사람 간 일치율
+  data/labeling/gold_labels_labeler1.csv                  gold 50건 (라벨러 1)
+  data/labeling/gold_labels_labeler2_iaa10.csv            같은 10건 (라벨러 2) → 사람 간 일치율
   results/graph_{A,B}.json                         load_graph.py --run-cq 결과
 출력
   results/metrics.json, results/results_table.md,
@@ -210,8 +210,8 @@ def main():
     layer = load_layer()
     runs_a, runs_b = load_runs("A"), load_runs("B")
     reviews = {r["review_id"]: r for r in read_jsonl(DATA / "sample_500.jsonl")}
-    gold, gold_problems = load_gold(DATA / "labeling/gold_labels_A.csv", layer)
-    gold2, gold2_problems = load_gold(DATA / "labeling/gold_labels_B_iaa10.csv", layer)
+    gold, gold_problems = load_gold(DATA / "labeling/gold_labels_labeler1.csv", layer)
+    gold2, gold2_problems = load_gold(DATA / "labeling/gold_labels_labeler2_iaa10.csv", layer)
     graph = {c: json.loads((RESULTS / f"graph_{c}.json").read_text(encoding="utf-8"))
              for c in "AB" if (RESULTS / f"graph_{c}.json").exists()}
 

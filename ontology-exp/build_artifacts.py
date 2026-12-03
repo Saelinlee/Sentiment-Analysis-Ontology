@@ -81,8 +81,8 @@ def build_sheets():
 
     lab = DATA / "labeling"
     lab.mkdir(exist_ok=True)
-    targets = {"gold_labels_A.csv": gold,                                         # 라벨러 1: 50건 전부
-               "gold_labels_B_iaa10.csv": gold.sort_values("review_id").head(10)}  # 라벨러 2: 같은 10건
+    targets = {"gold_labels_labeler1.csv": gold,                                         # 라벨러 1: 50건 전부
+               "gold_labels_labeler2_iaa10.csv": gold.sort_values("review_id").head(10)}  # 라벨러 2: 같은 10건
     for name, df in targets.items():
         path = lab / name
         if path.exists():

@@ -28,8 +28,8 @@
 
 ### 1. 사람 검토 (Step 2)
 
-- [ ] `data/labeling/gold_labels_A.csv` — 라벨러 1이 50건을 라벨링합니다. 리뷰마다 의견 칸 3줄이 있고, 쓰지 않는 칸은 비워 두면 됩니다. 의견이 3개보다 많으면 행을 복사해 `opinion_no`를 늘립니다. 쓸 수 있는 값은 `taxonomy.md`에 있습니다. **추출 결과를 보기 전에** 라벨링하세요.
-- [ ] `data/labeling/gold_labels_B_iaa10.csv` — 라벨러 2가 같은 리뷰 10건을 따로 라벨링합니다(사람 간 일치율).
+- [ ] `data/labeling/gold_labels_labeler1.csv` — 라벨러 1이 50건을 라벨링합니다. 리뷰마다 의견 칸 3줄이 있고, 쓰지 않는 칸은 비워 두면 됩니다. 의견이 3개보다 많으면 행을 복사해 `opinion_no`를 늘립니다. 쓸 수 있는 값은 `taxonomy.md`에 있습니다. **추출 결과를 보기 전에** 라벨링하세요.
+- [ ] `data/labeling/gold_labels_labeler2_iaa10.csv` — 라벨러 2가 같은 리뷰 10건을 따로 라벨링합니다(사람 간 일치율).
 - [ ] `semantic_layer.yaml`과 `taxonomy.md`를 검토합니다. 원인 목록 초안은 Claude가 gold 밖의 부정 리뷰 30건을 읽고 만들었습니다. YAML을 고쳤다면 `python build_artifacts.py`를 다시 돌립니다.
 - [ ] 승인: YAML에서 `status: approved`, `approved_by`, `approved_at`을 채웁니다. 승인 전에는 `extract.py`가 API를 호출하지 않습니다.
 
