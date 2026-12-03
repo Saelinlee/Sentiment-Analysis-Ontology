@@ -1,10 +1,10 @@
 # 온톨로지 v0 — 실험 중에는 바꾸지 않는다.
 # extract.py는 status가 approved일 때만 API를 호출한다 (사람 승인 게이트 ①).
 # 승인 방법: 아래 내용을 검토·수정한 뒤 status를 approved로, approved_by/approved_at을 채운다.
-status: draft            # draft | approved
-approved_by: ""
-approved_at: ""
-version: 0.3             # 계획서 v0.2 + 속성 3개(size_fit, durability, usability) 추가 제안
+status: approved            # draft | approved
+approved_by: "Saelin Lee"
+approved_at: "2026-12-03"
+version: 0.4             # v0.3 + gold 라벨링 중 발견한 원인 3종 (속성 customer_service, 원인 4개) — README Finding 1
 
 nodes:
   Review:    {key: review_id, props: [rating, timestamp, verified_purchase, helpful_vote]}
@@ -36,11 +36,13 @@ aspects:
   price_value:   Price, value for money, quantity for the price.
   shipping:      Delivery time, transit damage, missing items in the shipment.
   authenticity:  Genuineness of the product and match with the listing (fake, different from description/photos).
+  customer_service: Seller or brand service after purchase (contact, returns, refunds, warranty, review requests).  # v0.4 추가
 
 # 불만 원인 표준 목록. 각 원인은 정확히 한 속성에 속한다 (aspect 불일치는 검증 게이트에서 표시).
 # taxonomy.md는 이 섹션에서 자동 생성된다 (python build_artifacts.py).
 root_causes:
   RC_INEFFECTIVE:        {aspect: effectiveness, label: 효과 없음,        description: "Does not deliver the promised effect (no hold, no color, does not smooth, does not clean, does not heat enough)."}
+  RC_TOO_STRONG_EFFECT:  {aspect: effectiveness, label: 효과 과함,        description: "Effect is excessive or harsher than wanted (too hot, too strong hold, color too dark, over-dries or damages hair, too powerful)."}  # v0.4
   RC_INCONSISTENT_RESULT: {aspect: effectiveness, label: 결과 불균일,    description: "Works only sometimes or gives uneven results (curls inconsistent, patchy color)."}
   RC_BAD_SMELL:          {aspect: scent,         label: 불쾌한 냄새,      description: "Unpleasant, chemical, or wrong smell; smell differs from expectation."}
   RC_TOO_STRONG_SCENT:   {aspect: scent,         label: 향이 너무 강함,    description: "Fragrance is overpowering or lingers too long."}
@@ -50,6 +52,7 @@ root_causes:
   RC_STOPPED_WORKING:    {aspect: durability,    label: 작동 중단·고장,    description: "Device stops working, loses power, malfunctions, lights flicker after some use."}
   RC_POOR_BUILD:         {aspect: durability,    label: 내구성·마감 불량,  description: "Falls apart, breaks, cracks, sheds bristles/hair, cheap materials, defective part."}
   RC_HARD_TO_USE:        {aspect: usability,     label: 사용 어려움,      description: "Hard to operate, assemble, attach, clip, hold, or change parts; confusing instructions."}
+  RC_HARD_TO_MAINTAIN:   {aspect: usability,     label: 관리·세척 어려움,  description: "Hard to clean, maintain, refill, or keep in working condition; needs frequent cleaning; replacement parts hard to find."}  # v0.4
   RC_LEAKAGE:            {aspect: packaging,     label: 용기 누출,        description: "Container, pump, or cap leaks or spills."}
   RC_PACKAGING_DEFECT:   {aspect: packaging,     label: 포장·용기 결함,    description: "Broken pump/dispenser, seal or box problems, hard to open (other than leaks)."}
   RC_OVERPRICED:         {aspect: price_value,   label: 가격 대비 가치 낮음, description: "Not worth the price, too little product for the money."}
@@ -57,6 +60,9 @@ root_causes:
   RC_DAMAGED_IN_TRANSIT: {aspect: shipping,      label: 배송 중 파손·누락, description: "Arrived broken, crushed, opened, or with items missing from the shipment."}
   RC_COUNTERFEIT:        {aspect: authenticity,  label: 가품 의심,        description: "Suspected fake or not the genuine brand product."}
   RC_NOT_AS_DESCRIBED:   {aspect: authenticity,  label: 상품 설명과 다름,  description: "Different from listing/photos (color, size claim, quantity, model, version)."}
+
+  RC_POOR_SUPPORT:       {aspect: customer_service, label: 고객 응대 불량, description: "Seller/brand unresponsive or unhelpful; return, refund, replacement, or warranty refused or difficult."}  # v0.4
+  RC_REVIEW_SOLICITATION: {aspect: customer_service, label: 리뷰 강요·권유, description: "Seller pressures for, or offers incentives for, positive reviews; unwanted contact."}  # v0.4
 
 polarity: [positive, negative, neutral]   # 속성 단위라 mixed는 없음
 
@@ -71,5 +77,5 @@ rules:
 
 ownership:
   product:   [effectiveness, scent, texture, skin_reaction, size_fit, durability, usability]
-  cs:        [packaging, shipping, authenticity]
+  cs:        [packaging, shipping, authenticity, customer_service]
   marketing: [price_value]

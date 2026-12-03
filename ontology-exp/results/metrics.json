@@ -1,0 +1,17 @@
+{
+  "runs": {
+    "A": [],
+    "B": []
+  },
+  "gold_problems": [],
+  "B_jaccard_aspect_polarity": null,
+  "B_jaccard_with_cause": null,
+  "A_jaccard_triples": null,
+  "A_jaccard_typed_triples": null,
+  "B_node_labels": null,
+  "B_unmapped_pct": null,
+  "A_cost": null,
+  "B_cost": null,
+  "taxonomy_candidates": 0,
+  "unmapped_total": 0
+}

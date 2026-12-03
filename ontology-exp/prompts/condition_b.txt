@@ -15,11 +15,13 @@ Aspects:
 - price_value: Price, value for money, quantity for the price.
 - shipping: Delivery time, transit damage, missing items in the shipment.
 - authenticity: Genuineness of the product and match with the listing (fake, different from description/photos).
+- customer_service: Seller or brand service after purchase (contact, returns, refunds, warranty, review requests).
 
 Polarity: positive, negative, neutral
 
 Root causes (for negative opinions only):
 - RC_INEFFECTIVE (aspect: effectiveness): Does not deliver the promised effect (no hold, no color, does not smooth, does not clean, does not heat enough).
+- RC_TOO_STRONG_EFFECT (aspect: effectiveness): Effect is excessive or harsher than wanted (too hot, too strong hold, color too dark, over-dries or damages hair, too powerful).
 - RC_INCONSISTENT_RESULT (aspect: effectiveness): Works only sometimes or gives uneven results (curls inconsistent, patchy color).
 - RC_BAD_SMELL (aspect: scent): Unpleasant, chemical, or wrong smell; smell differs from expectation.
 - RC_TOO_STRONG_SCENT (aspect: scent): Fragrance is overpowering or lingers too long.
@@ -29,6 +31,7 @@ Root causes (for negative opinions only):
 - RC_STOPPED_WORKING (aspect: durability): Device stops working, loses power, malfunctions, lights flicker after some use.
 - RC_POOR_BUILD (aspect: durability): Falls apart, breaks, cracks, sheds bristles/hair, cheap materials, defective part.
 - RC_HARD_TO_USE (aspect: usability): Hard to operate, assemble, attach, clip, hold, or change parts; confusing instructions.
+- RC_HARD_TO_MAINTAIN (aspect: usability): Hard to clean, maintain, refill, or keep in working condition; needs frequent cleaning; replacement parts hard to find.
 - RC_LEAKAGE (aspect: packaging): Container, pump, or cap leaks or spills.
 - RC_PACKAGING_DEFECT (aspect: packaging): Broken pump/dispenser, seal or box problems, hard to open (other than leaks).
 - RC_OVERPRICED (aspect: price_value): Not worth the price, too little product for the money.
@@ -36,6 +39,8 @@ Root causes (for negative opinions only):
 - RC_DAMAGED_IN_TRANSIT (aspect: shipping): Arrived broken, crushed, opened, or with items missing from the shipment.
 - RC_COUNTERFEIT (aspect: authenticity): Suspected fake or not the genuine brand product.
 - RC_NOT_AS_DESCRIBED (aspect: authenticity): Different from listing/photos (color, size claim, quantity, model, version).
+- RC_POOR_SUPPORT (aspect: customer_service): Seller/brand unresponsive or unhelpful; return, refund, replacement, or warranty refused or difficult.
+- RC_REVIEW_SOLICITATION (aspect: customer_service): Seller pressures for, or offers incentives for, positive reviews; unwanted contact.
 - UNMAPPED: the review states a cause that fits none of the IDs above (copy the cause into cause_phrase).
 - NONE: the opinion is not negative, or the review states no cause.
 
